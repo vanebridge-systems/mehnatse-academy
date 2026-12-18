@@ -98,8 +98,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 14px 28px;
-      gap: 14px;
+      padding: 14px 16px 32px;
+      gap: 16px;
       overflow-x: hidden;
     }
 
@@ -116,11 +116,11 @@
       background-color: var(--stage-card);
       border: 1px solid var(--stage-border);
       border-radius: 20px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       z-index: 100;
     }
 
@@ -129,19 +129,20 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      min-width: 0;
     }
 
     .brand-badge-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #4F46E5, #7C3AED);
       color: #FFFFFF;
       font-weight: 800;
@@ -150,18 +151,21 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30);
     }
 
     .brand-title {
       font-size: 15px;
       font-weight: 800;
       color: var(--text-primary);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
     }
 
     .brand-sub {
       font-size: 11px;
       color: var(--text-muted);
+      margin-top: 1px;
     }
 
     .device-tabs {
@@ -179,7 +183,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 10px;
       border: none;
       background: transparent;
@@ -187,6 +191,12 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .device-tab-btn:hover:not(.active) {
+      color: var(--text-primary);
+      background-color: var(--primary-soft);
     }
 
     .device-tab-btn.active {
@@ -200,6 +210,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .pill-action-btn {
@@ -215,6 +226,11 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pill-action-btn:hover {
+      border-color: var(--primary);
     }
 
     #orientationBtn {
@@ -230,19 +246,21 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
+      gap: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-subtle);
     }
 
     .screen-jump-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
+      flex: 1;
+      min-width: 240px;
     }
 
     .jump-pill {
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 9px;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-elevated);
@@ -250,6 +268,13 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .jump-pill:hover:not(.active) {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
 
     .jump-pill.active {
@@ -264,9 +289,10 @@
       font-weight: 600;
       color: var(--text-muted);
       background-color: var(--bg-elevated);
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
       border: 1px solid var(--border-subtle);
+      white-space: nowrap;
     }
 
     /* =========================================================================
@@ -274,11 +300,13 @@
        ========================================================================= */
     .stage-wrapper {
       width: 100%;
+      max-width: 1360px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       overflow-x: auto;
-      padding: 4px 0 16px;
+      padding: 16px 16px 28px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .device-chassis {
@@ -290,6 +318,7 @@
       position: relative;
       transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
       flex-shrink: 0;
+      margin: 0 auto;
     }
 
     [data-device="ios"] .device-chassis {
@@ -334,6 +363,9 @@
         width: 100%;
         max-width: 390px;
         height: 810px;
+      }
+      .stage-wrapper {
+        padding: 12px 6px 24px;
       }
     }
 
@@ -551,6 +583,7 @@
       display: flex;
       overflow: hidden;
       position: relative;
+      min-height: 0;
     }
 
     .adaptive-sidebar {
@@ -665,6 +698,7 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
       position: relative;
+      min-width: 0;
     }
 
     .app-viewport::-webkit-scrollbar {
@@ -748,6 +782,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      transition: background-color 0.15s ease;
     }
 
     .primary-btn:hover {
@@ -1059,6 +1094,7 @@
       max-width: 960px;
       margin: 0 auto;
       gap: 20px;
+      align-items: start;
     }
 
     .pay-method-tile {
@@ -1070,6 +1106,7 @@
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .pay-method-tile.selected {
@@ -2143,6 +2180,101 @@
           <!-- =================================================================
                SCREEN 4: COURSE PURCHASE & CHECKOUT
                ================================================================= -->
+          <section id="screen-checkout" class="screen-view">
+            <div class="stack-16">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <button class="icon-circle-btn" onclick="showScreen('courses')">←</button>
+                  <div>
+                    <h2 style="font-size: 19px; font-weight: 800;">Course Purchase &amp; Checkout</h2>
+                    <p style="font-size: 12px; color: var(--text-secondary);">Apply coupon, choose payment preference &amp; confirm enrollment</p>
+                  </div>
+                </div>
+                <span style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary);">🔒 Safe &amp; Instant Unlock</span>
+              </div>
+
+              <div class="checkout-grid">
+                <!-- Left Column: Selected Course, Coupon & Payment Preview -->
+                <div class="card" style="padding: 18px;">
+                  <div class="stack-16">
+                    <div style="padding: 14px; border-radius: 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle);">
+                      <span style="font-size: 10px; font-weight: 800; color: var(--accent-teal); letter-spacing: 0.05em;">SELECTED BATCH</span>
+                      <div id="checkoutCourseTitle" style="font-size: 16px; font-weight: 800; margin-top: 4px; color: var(--text-primary);">GATE CS &amp; IT 2027 Rankers Complete Batch</div>
+                      <div id="checkoutCourseMeta" style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Prof. R.K. Sharma &amp; Team • 180+ HD Videos • 110+ PDF Notes • Live Classes</div>
+                    </div>
+
+                    <!-- Coupon Input Row -->
+                    <div>
+                      <label style="font-size: 12px; font-weight: 700; color: var(--text-primary); display: block; margin-bottom: 6px;">Have a Coupon Code?</label>
+                      <div style="display: flex; gap: 8px;">
+                        <input id="couponInput" class="form-field" value="MEHNAT300" placeholder="Enter coupon (e.g. MEHNAT300)" style="font-weight: 700; text-transform: uppercase;" />
+                        <button type="button" class="secondary-btn" style="padding: 0 18px; border-color: var(--primary); color: var(--primary);" onclick="applyCheckoutCoupon()">Apply</button>
+                      </div>
+                      <div id="couponStatusMsg" style="font-size: 11px; font-weight: 600; color: var(--accent-teal); margin-top: 6px;">✅ Coupon MEHNAT300 applied! Extra ₹300 discount unlocked.</div>
+                    </div>
+
+                    <!-- Payment Preview Selector Tiles -->
+                    <div class="stack-12">
+                      <div style="font-size: 13px; font-weight: 800;">Preferred Payment Method</div>
+
+                      <div class="pay-method-tile selected" onclick="selectPayMethod(this)">
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">⚡ UPI (GPay / PhonePe / Paytm)</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">Zero fees • Instant batch activation</div>
+                        </div>
+                        <span style="font-weight: 800; color: var(--primary);">●</span>
+                      </div>
+
+                      <div class="pay-method-tile" onclick="selectPayMethod(this)">
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">💳 Debit / Credit Card</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">Visa, Mastercard &amp; RuPay supported</div>
+                        </div>
+                        <span style="color: var(--text-muted);">○</span>
+                      </div>
+
+                      <div class="pay-method-tile" onclick="selectPayMethod(this)">
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">🏦 Net Banking</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">SBI, HDFC, ICICI, Axis &amp; 40+ banks</div>
+                        </div>
+                        <span style="color: var(--text-muted);">○</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Price Breakdown & CTA -->
+                <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+                  <div style="font-size: 15px; font-weight: 800;">Price Breakdown</div>
+
+                  <div class="stack-12" style="font-size: 13px;">
+                    <div style="display: flex; justify-content: space-between;">
+                      <span style="color: var(--text-secondary);">Batch MRP</span>
+                      <span id="billMrp" style="text-decoration: line-through; color: var(--text-muted);">₹5,999</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                      <span style="color: var(--text-secondary);">Offer Price</span>
+                      <span id="billOffer" style="font-weight: 700;">₹2,999</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; color: var(--accent-teal);">
+                      <span>Coupon Discount</span>
+                      <span id="billCoupon" style="font-weight: 700;">- ₹300</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                      <span style="color: var(--text-secondary);">GST &amp; Platform Fee</span>
+                      <span style="color: var(--accent-teal); font-weight: 700;">FREE (₹0)</span>
+                    </div>
+                    <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px; display: flex; justify-content: space-between; font-size: 18px; font-weight: 800;">
+                      <span>Total Payable</span>
+                      <span id="billTotal" style="color: var(--primary);">₹2,699</span>
+                    </div>
+                  </div>
+
+                  <div style="padding: 10px 12px; border-radius: 12px; background: var(--bg-elevated); font-size: 11px; color: var(--text-secondary); line-height: 1.45;">
+                    🛡️ Includes full access to live classes, HD recorded lectures, downloadable PDF notes &amp; mock test series.
+                  </div>
+
                   <button class="primary-btn" onclick="openPaymentGateway()">Proceed to Payment Gateway →</button>
                 </div>
               </div>
