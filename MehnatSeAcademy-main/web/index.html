@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+
+  <meta
+          content="IE=Edge"
+          http-equiv="X-UA-Compatible"
+  >
+
+  <meta
+          name="description"
+          content="MehnatSe - Online Courses"
+  >
+
+  <meta
+          name="mobile-web-app-capable"
+          content="yes"
+  >
+
+  <meta
+          name="apple-mobile-web-app-status-bar-style"
+          content="black"
+  >
+
+  <meta
+          name="apple-mobile-web-app-title"
+          content="mehnatse_product"
+  >
+
+  <link
+          rel="apple-touch-icon"
+          href="icons/Icon-192.png"
+  >
+
+  <link
+          rel="icon"
+          type="image/png"
+          href="favicon.png"
+  >
+
+  <title>MehnatSe</title>
+
+  <link
+          rel="manifest"
+          href="manifest.json"
+  >
+
+
+  <!-- =====================================================
+       RAZORPAY CHECKOUT
+       ===================================================== -->
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+  <script>
+
+    // =====================================================
+    // OPEN RAZORPAY CHECKOUT
+    // =====================================================
+
+    function openRazorpayCheckout(
+      key,
+      orderId,
+      amount,
+      name,
+      email,
+      mobile
+    ) {
+
+      console.log("=================================");
+      console.log("        RAZORPAY CHECKOUT");
+      console.log("=================================");
+
+      console.log("Key:", key);
+      console.log("Order ID:", orderId);
+      console.log("Amount:", amount);
+      console.log("Name:", name);
+      console.log("Email:", email);
+      console.log("Mobile:", mobile);
+
+
+      // ===================================================
+      // RAZORPAY OPTIONS
+      // ===================================================
+
+      var options = {
+
+        key: key,
+
+        amount: Number(amount),
+
+        currency: "INR",
+
+        name: "MehnatSe",
+
+        description: "Course Purchase",
+
+        order_id: orderId,
+
+
+        // =================================================
+        // USER DETAILS
+        // =================================================
+
+        prefill: {
+
+          name: name,
+
+          email: email,
+
+          contact: mobile
+
+        },
+
+
+        // =================================================
+        // THEME
+        // =================================================
+
+        theme: {
+
+          color: "#08639B"
+
+        },
+
+
+        // =================================================
+        // PAYMENT SUCCESS
+        // =================================================
+
+        handler: function(response) {
+
+          console.log(
+            "========== PAYMENT SUCCESS =========="
+          );
+
+          console.log(
+            "Payment ID:",
+            response.razorpay_payment_id
+          );
+
+          console.log(
+            "Order ID:",
+            response.razorpay_order_id
+          );
+
+          console.log(
+            "Signature:",
+            response.razorpay_signature
+          );
+
+
+          // -----------------------------------------------
+          // SEND SUCCESS EVENT TO FLUTTER
+          // -----------------------------------------------
+
+          window.dispatchEvent(
+            new CustomEvent(
+              "razorpay_success",
+              {
+                detail: {
+
+                  payment_id:
+                    response.razorpay_payment_id,
+
+                  order_id:
+                    response.razorpay_order_id,
+
+                  signature:
+                    response.razorpay_signature
+
+                }
+              }
+            )
+          );
+
+        },
+
+
+        // =================================================
+        // CHECKOUT CLOSED / CANCELLED
+        // =================================================
+
+        modal: {
+
+          ondismiss: function() {
+
+            console.log(
+              "========== PAYMENT CANCELLED =========="
+            );
+
+
+            // ---------------------------------------------
+            // SEND CANCEL EVENT TO FLUTTER
+            // ---------------------------------------------
+
+            window.dispatchEvent(
+              new CustomEvent(
+                "razorpay_cancel",
+                {
+                  detail: {
+
+                    order_id: orderId
+
+                  }
+                }
+              )
+            );
+
+          }
+
+        }
+
+      };
+
+
+      console.log(
+        "Razorpay Options:",
+        options
+      );
+
+
+      // ===================================================
+      // CREATE RAZORPAY INSTANCE
+      // ===================================================
+
+      var razorpay =
+        new Razorpay(options);
+
+
+      // ===================================================
+      // PAYMENT FAILED
+      // ===================================================
+
+      razorpay.on(
+        "payment.failed",
+        function(response) {
+
+          console.error(
+            "========== PAYMENT FAILED =========="
+          );
+
+          console.error(
+            "Full Response:",
+            response
+          );
+
+          console.error(
+            "Error:",
+            response.error
+          );
+
+
+          // -----------------------------------------------
+          // ERROR DETAILS
+          // -----------------------------------------------
+
+          var code =
+            response.error?.code || "";
+
+
+          var description =
+            response.error?.description || "";
+
+
+          var reason =
+            response.error?.reason || "";
+
+
+          var source =
+            response.error?.source || "";
+
+
+          var step =
+            response.error?.step || "";
+
+
+          // -----------------------------------------------
+          // PAYMENT ID IF AVAILABLE
+          // -----------------------------------------------
+
+          var failedPaymentId =
+            response.error?.metadata?.payment_id || "";
+
+
+          console.error(
+            "Order ID:",
+            orderId
+          );
+
+          console.error(
+            "Payment ID:",
+            failedPaymentId
+          );
+
+          console.error(
+            "Code:",
+            code
+          );
+
+          console.error(
+            "Description:",
+            description
+          );
+
+          console.error(
+            "Reason:",
+            reason
+          );
+
+          console.error(
+            "Source:",
+            source
+          );
+
+          console.error(
+            "Step:",
+            step
+          );
+
+
+          // =================================================
+          // SHOW ERROR TO USER
+          // =================================================
+
+          alert(
+            "Payment Failed\n\n" +
+
+            "Code: " +
+            code +
+
+            "\n\nDescription: " +
+            description +
+
+            "\n\nReason: " +
+            reason +
+
+            "\n\nSource: " +
+            source +
+
+            "\n\nStep: " +
+            step
+          );
+
+
+          // =================================================
+          // SEND FAILED EVENT TO FLUTTER
+          // =================================================
+
+          window.dispatchEvent(
+            new CustomEvent(
+              "razorpay_failed",
+              {
+                detail: {
+
+                  // IMPORTANT
+                  order_id:
+                    orderId,
+
+                  payment_id:
+                    failedPaymentId,
+
+                  code:
+                    code,
+
+                  description:
+                    description,
+
+                  reason:
+                    reason,
+
+                  source:
+                    source,
+
+                  step:
+                    step
+
+                }
+              }
+            )
+          );
+
+        }
+      );
+
+
+      // ===================================================
+      // OPEN RAZORPAY
+      // ===================================================
+
+      console.log(
+        "Opening Razorpay..."
+      );
+
+      razorpay.open();
+
+    }
+
+  </script>
+
+</head>
+
+
+<body>
+
+<!-- ===================================================
+     FLUTTER
+     =================================================== -->
+
+<script
+        src="flutter_bootstrap.js"
+        async>
+</script>
+
+</body>
+
+</html>
+

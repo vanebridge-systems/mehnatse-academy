@@ -1,0 +1,65 @@
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+app.*.symbols
+app.*.map.json
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+
+# Secrets, local configuration and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.keystore
+*.jks
+key.properties
+secrets/
+private/
+credentials.json
+service-account*.json
+
+# Databases, exports, backups and generated data (never commit)
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+*.dump
+*.bak
+*.backup
+*.mdb
+*.accdb
+*.wal
+*.shm
+database/
+databases/
+db/
+backups/
+backup/
+data_exports/
+
+# Platform build artifacts
+/android/app/debug
+/android/app/profile
+/android/app/release
+/ios/Pods/
+/macos/Pods/
